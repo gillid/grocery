@@ -1,26 +1,17 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
-import { FlatCompat } from '@eslint/eslintrc';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTypescript from 'eslint-config-next/typescript';
+import prettier from 'eslint-config-prettier/flat';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.config({
-    extends: [
-      'next/core-web-vitals',
-      'next/typescript',
-      'prettier',
-    ],
+export default defineConfig([
+  ...nextVitals,
+  ...nextTypescript,
+  prettier,
+  {
     rules: {
       'no-console': 'error',
       'react-hooks/exhaustive-deps': 'off',
     },
-  }),
-];
-
-export default eslintConfig;
+  },
+  globalIgnores(['.next/**', 'public/sw.js', 'next-env.d.ts']),
+]);

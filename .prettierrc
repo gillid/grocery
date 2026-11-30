@@ -6,6 +6,7 @@
   "tabWidth": 2,
   "singleQuote": true,
   "jsxSingleQuote": true,
+  "tailwindStylesheet": "./src/_layout/globals.css",
   "plugins": [
     "prettier-plugin-tailwindcss",
     "prettier-plugin-multiline-arrays"
