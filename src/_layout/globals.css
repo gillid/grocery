@@ -1,6 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: false;
+}
+
+/* daisyUI 4 "retro" palette; daisyUI 5 redesigned the built-in one */
+@plugin 'daisyui/theme' {
+  name: 'retro';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ece3ca;
+  --color-base-200: #e4d8b4;
+  --color-base-300: #dbca9a;
+  --color-base-content: #282425;
+  --color-primary: #ef9995;
+  --color-primary-content: #282425;
+  --color-secondary: #a4cbb4;
+  --color-secondary-content: #282425;
+  --color-accent: #dc8850;
+  --color-accent-content: #282425;
+  --color-neutral: #2e282a;
+  --color-neutral-content: #ede6d4;
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+  --color-success: #16a34a;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: oklch(65.72% 0.199 27.33);
+  --color-error-content: #ffffff;
+  --radius-selector: 0.4rem;
+  --radius-field: 0.4rem;
+  --radius-box: 0.4rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* daisyUI 5 shrank btn-sm text to 0.75rem; keep the daisyUI 4 size */
+.btn-sm {
+  font-size: 0.875rem;
+}
 
 @layer components {
   .gutter {

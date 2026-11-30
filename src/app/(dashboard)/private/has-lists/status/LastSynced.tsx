@@ -12,11 +12,11 @@ export const LastSynced: React.FC<{
   listId: string;
 }> = ({ listId }) => {
   const { status, lastSynced } = useItems(listId);
-  const [, increment] = React.useState<number>(0);
+  const [now, setNow] = React.useState(() => Date.now());
 
   useEffect(() => {
     const interval = setInterval(() => {
-      increment((i) => i + 1);
+      setNow(Date.now());
     }, 60 * 1000);
 
     return () => clearInterval(interval);
@@ -40,7 +40,6 @@ export const LastSynced: React.FC<{
     );
   }
 
-  const now = Date.now();
   const diff = now - lastSynced;
 
   if (diff < 60 * 1000) {
